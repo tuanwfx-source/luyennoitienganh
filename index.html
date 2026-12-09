@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Luyện Nói Tiếng Anh</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --green: #22c55e;
+      --red: #ef4444;
+      --yellow: #f59e0b;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      padding: 16px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 18px;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 12px;
+      background: #1d4ed8;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .sentence {
+      font-size: 22px;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .meaning {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.4;
+      border-left: 3px solid var(--primary);
+      padding-left: 10px;
+    }
+
+    .audio-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #fff;
+      background: #334155;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); flex: 1; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+    .result-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .score {
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .spoken-text {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .word-ok { color: var(--green); font-weight: 600; }
+    .word-miss { color: var(--red); text-decoration: underline; font-weight: 600; }
+
+    .mic-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0;
+    }
+
+    .mic-btn {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 30px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .mic-btn.recording {
+      background: var(--red);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+      70% { box-shadow: 0 0 0 18px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      min-height: 18px;
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 10px;
+    }
+    .nav-row .btn { flex: 1; padding: 13px; }
+
+    .add-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .add-box.show { display: flex; }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: #fff;
+      font-size: 16px; /* Tránh tự zoom trên điện thoại */
+    }
+
+    .warn {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid var(--yellow);
+      color: #fde68a;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.4;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🎙️ SpeakDaily</h1>
+      <span class="badge" id="counter">1 / 1</span>
+    </header>
+
+    <div class="warn" id="warnBox"></div>
+
+    <div class="tabs" id="tabs"></div>
+
+    <div class="card">
+      <div class="card-top">
+        <span id="topicLabel">Chủ đề</span>
+        <button class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="toggleMeaning()">Ẩn/Hiện dịch</button>
+      </div>
+
+      <div class="sentence" id="targetSentence"></div>
+      <div class="meaning" id="targetMeaning"></div>
+
+      <div class="audio-bar">
+        <button class="btn btn-primary" onclick="speakTarget(1.0)">🔊 Nghe chuẩn</button>
+        <button class="btn" onclick="speakTarget(0.75)">🐢 Nghe chậm</button>
+      </div>
+    </div>
+
+    <div class="result-box">
+      <div class="result-header">
+        <span>Kết quả phát âm:</span>
+        <span class="score" id="scoreText">--</span>
+      </div>
+      <div class="spoken-text" id="diffOutput" style="color: var(--muted);">
+        Bấm nút Micro bên dưới và đọc theo câu mẫu.
+      </div>
+      <div style="font-size:13px; color: var(--muted);" id="rawTranscript"></div>
+    </div>
+
+    <div class="mic-section">
+      <button class="mic-btn" id="micBtn" onclick="toggleRecord()">🎤</button>
+      <div class="status" id="statusText">Chạm để bắt đầu nói</div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn" onclick="prevCard()">⬅️ Câu trước</button>
+      <button class="btn" onclick="nextCard()">Câu tiếp ➡️</button>
+    </div>
+
+    <button class="btn btn-outline" onclick="toggleAddBox()">➕ Tự thêm câu luyện tập</button>
+
+    <div class="add-box" id="addBox">
+      <input type="text" id="newEn" placeholder="Nhập câu tiếng Anh..." />
+      <input type="text" id="newVi" placeholder="Nghĩa tiếng Việt (không bắt buộc)" />
+      <button class="btn btn-primary" onclick="addCustomSentence()">Lưu vào mục Tự thêm</button>
+    </div>
+  </div>
+
+  <script>
+    const defaultData = {
+      "Giao tiếp": [
+        { en: "How has your week been so far?", vi: "Tuần này của bạn đến giờ thế nào rồi?" },
+        { en: "Could you please say that again a bit slower?", vi: "Bạn có thể nói lại câu đó chậm hơn một chút được không?" },
+        { en: "I am trying to practice speaking English every day.", vi: "Tôi đang cố gắng luyện nói tiếng Anh mỗi ngày." },
+        { en: "Let me double check and get back to you shortly.", vi: "Để tôi kiểm tra lại kỹ rồi phản hồi bạn sớm nhé." },
+        { en: "That makes complete sense, thank you for explaining.", vi: "Điều đó hoàn toàn hợp lý, cảm ơn bạn đã giải thích." }
+      ],
+      "Công việc & IT": [
+        { en: "We have completed the configuration and are ready for testing.", vi: "Chúng tôi đã cấu hình xong và sẵn sàng để chạy thử." },
+        { en: "Please let me know if you run into any issues.", vi: "Vui lòng báo tôi biết nếu bạn gặp bất kỳ sự cố nào." },
+        { en: "Could you share a screenshot of the error message?", vi: "Bạn có thể gửi ảnh chụp màn hình thông báo lỗi không?" },
+        { en: "The system is currently running smoothly without any errors.", vi: "Hệ thống hiện đang chạy mượt mà không có lỗi nào." },
+        { en: "How long will the installation and upgrade process take?", vi: "Quá trình cài đặt và nâng cấp sẽ mất bao lâu?" }
+      ],
+      "Tự thêm": JSON.parse(localStorage.getItem("customSentences") || "[]")
+    };
+
+    if (defaultData["Tự thêm"].length === 0) {
+      defaultData["Tự thêm"].push({
+        en: "Practice makes progress, not perfection.",
+        vi: "Luyện tập tạo nên sự tiến bộ, không cần phải hoàn hảo ngay."
+      });
+    }
+
+    let currentTopic = "Giao tiếp";
+    let currentIndex = 0;
+    let showMeaning = true;
+    let isRecording = false;
+    let recognition = null;
+
+    // Kiểm tra hỗ trợ nhận diện giọng nói trên trình duyệt
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      showWarning("Trình duyệt này chưa hỗ trợ thu âm giọng nói. Hãy mở bằng Chrome trên Android (hoặc Safari trên iPhone) qua đường link HTTPS.");
+    } else if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+      showWarning("Bạn đang mở trực tiếp từ file cục bộ. Chrome trên điện thoại yêu cầu mở qua link HTTPS để cấp quyền Micro.");
+    } else {
+      recognition = new SpeechRecognition();
+      recognition.lang = "en-US";
+      recognition.continuous = false;
+      recognition.interimResults = true;
+
+      recognition.onstart = () => {
+        isRecording = true;
+        document.getElementById("micBtn").classList.add("recording");
+        document.getElementById("statusText").textContent = "Đang nghe... Hãy đọc câu tiếng Anh";
+      };
+
+      recognition.onresult = (event) => {
+        let transcript = "";
+        for (let i = 0; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        document.getElementById("rawTranscript").textContent = 'Bạn vừa nói: "' + transcript + '"';
+        if (event.results[event.results.length - 1].isFinal) {
+          evaluateSpeech(transcript);
+        }
+      };
+
+      recognition.onerror = (event) => {
+        const errors = {
+          "not-allowed": "Bạn chưa cấp quyền Micro cho Chrome.",
+          "no-speech": "Không nghe thấy giọng nói, hãy thử lại.",
+          "network": "Lỗi mạng khi nhận diện giọng nói."
+        };
+        document.getElementById("statusText").textContent = errors[event.error] || ("Lỗi: " + event.error);
+      };
+
+      recognition.onend = () => {
+        isRecording = false;
+        document.getElementById("micBtn").classList.remove("recording");
+        if (document.getElementById("statusText").textContent.startsWith("Đang nghe")) {
+          document.getElementById("statusText").textContent = "Chạm để nói lại";
+        }
+      };
+    }
+
+    function showWarning(msg) {
+      const box = document.getElementById("warnBox");
+      box.textContent = "⚠️ " + msg;
+      box.style.display = "block";
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = "";
+      Object.keys(defaultData).forEach(topic => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (topic === currentTopic ? " active" : "");
+        btn.textContent = topic;
+        btn.onclick = () => {
+          currentTopic = topic;
+          currentIndex = 0;
+          renderTabs();
+          renderCard();
+        };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderCard() {
+      const list = defaultData[currentTopic];
+      const item = list[currentIndex];
+      document.getElementById("counter").textContent = `${currentIndex + 1} / ${list.length}`;
+      document.getElementById("topicLabel").textContent = currentTopic;
+      document.getElementById("targetSentence").textContent = item.en;
+      document.getElementById("targetMeaning").textContent = item.vi || "";
+      document.getElementById("targetMeaning").style.display = (showMeaning && item.vi) ? "block" : "none";
+
+      // Reset kết quả cũ
+      document.getElementById("scoreText").textContent = "--";
+      document.getElementById("scoreText").style.color = "var(--muted)";
+      document.getElementById("diffOutput").innerHTML = '<span style="color:var(--muted)">Bấm nút Micro bên dưới và đọc theo câu mẫu.</span>';
+      document.getElementById("rawTranscript").textContent = "";
+    }
+
+    function toggleMeaning() {
+      showMeaning = !showMeaning;
+      renderCard();
+    }
+
+    function speakTarget(rate) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const item = defaultData[currentTopic][currentIndex];
+      const utter = new SpeechSynthesisUtterance(item.en);
+      utter.lang = "en-US";
+      utter.rate = rate;
+
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang === "en-US") || voices.find(v => v.lang.startsWith("en"));
+      if (enVoice) utter.voice = enVoice;
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleRecord() {
+      if (!recognition) {
+        alert("Trình duyệt không hỗ trợ hoặc chưa chạy qua HTTPS.");
+        return;
+      }
+      if (isRecording) {
+        recognition.stop();
+      } else {
+        window.speechSynthesis.cancel();
+        try {
+          recognition.start();
+        } catch (e) {
+          recognition.stop();
+        }
+      }
+    }
+
+    function cleanWord(w) {
+      return w.toLowerCase().replace(/[^a-z0-9']/g, "");
+    }
+
+    function evaluateSpeech(spoken) {
+      const target = defaultData[currentTopic][currentIndex].en;
+      const targetWords = target.trim().split(/\s+/);
+      const spokenWords = spoken.trim().split(/\s+/).map(cleanWord).filter(Boolean);
+
+      // Tạo bản sao để đếm từng từ khớp, tránh 1 từ khớp nhiều lần
+      const pool = [...spokenWords];
+      let matched = 0;
+
+      const html = targetWords.map(origWord => {
+        const clean = cleanWord(origWord);
+        const idx = pool.indexOf(clean);
+        if (idx !== -1) {
+          pool.splice(idx, 1);
+          matched++;
+          return `<span class="word-ok">${origWord}</span>`;
+        }
+        return `<span class="word-miss">${origWord}</span>`;
+      }).join(" ");
+
+      const percent = Math.round((matched / targetWords.length) * 100);
+      const scoreEl = document.getElementById("scoreText");
+      scoreEl.textContent = percent + "%";
+      scoreEl.style.color = percent >= 80 ? "var(--green)" : (percent >= 50 ? "var(--yellow)" : "var(--red)");
+
+      document.getElementById("diffOutput").innerHTML = html;
+      document.getElementById("statusText").textContent =
+        percent >= 85 ? "Rất tốt! Chuyển câu tiếp theo thôi." :
+        percent >= 60 ? "Khá ổn, chú ý các từ gạch chân đỏ nhé." :
+        "Nghe chậm lại rồi đọc lại một lần nữa nhé.";
+    }
+
+    function nextCard() {
+      const list = defaultData[currentTopic];
+      currentIndex = (currentIndex + 1) % list.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      const list = defaultData[currentTopic];
+      currentIndex = (currentIndex - 1 + list.length) % list.length;
+      renderCard();
+    }
+
+    function toggleAddBox() {
+      document.getElementById("addBox").classList.toggle("show");
+    }
+
+    function addCustomSentence() {
+      const en = document.getElementById("newEn").value.trim();
+      const vi = document.getElementById("newVi").value.trim();
+      if (!en) return;
+
+      defaultData["Tự thêm"].push({ en, vi });
+      localStorage.setItem("customSentences", JSON.stringify(defaultData["Tự thêm"]));
+
+      document.getElementById("newEn").value = "";
+      document.getElementById("newVi").value = "";
+      document.getElementById("addBox").classList.remove("show");
+
+      currentTopic = "Tự thêm";
+      currentIndex = defaultData["Tự thêm"].length - 1;
+      renderTabs();
+      renderCard();
+    }
+
+    // Load sẵn giọng đọc trên Android Chrome
+    window.speechSynthesis?.getVoices();
+    renderTabs();
+    renderCard();
+  </script>
+</body>
+</html>
