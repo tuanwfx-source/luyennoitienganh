@@ -3,442 +3,435 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>Luyện Nói Tiếng Anh</title>
+  <title>SpeakDaily - Luyện Nói Tiếng Anh</title>
   <style>
     :root {
       --bg: #0f172a;
       --card: #1e293b;
+      --card-2: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-dark: #2563eb;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #fbbf24;
       --green: #22c55e;
       --red: #ef4444;
-      --yellow: #f59e0b;
-      --border: #334155;
+      --radius: 16px;
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 100dvh;
-      display: flex;
-      justify-content: center;
+      padding: 16px;
+      max-width: 560px;
+      margin-inline: auto;
+      padding-bottom: 40px;
     }
-
-    .app {
-      width: 100%;
-      max-width: 480px;
-      padding: 16px 16px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 14px;
     }
-
     h1 {
-      font-size: 18px;
+      font-size: 1.25rem;
       margin: 0;
-      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-
-    .badge {
-      font-size: 12px;
-      background: #1d4ed8;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
+    .icon-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
-
-    .tabs {
+    .topics {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
       scrollbar-width: none;
     }
-    .tabs::-webkit-scrollbar { display: none; }
-
-    .tab {
-      border: 1px solid var(--border);
+    .topics::-webkit-scrollbar { display: none; }
+    .topic-chip {
+      flex: 0 0 auto;
       background: var(--card);
       color: var(--muted);
+      border: 1px solid transparent;
       padding: 8px 14px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
+      font-size: 0.88rem;
       cursor: pointer;
     }
-
-    .tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
+    .topic-chip.active {
+      background: var(--primary-dark);
       color: #fff;
+      font-weight: 600;
     }
-
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      margin-bottom: 14px;
     }
-
-    .card-top {
+    .meta-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
       color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 12px;
     }
-
-    .sentence {
-      font-size: 22px;
-      line-height: 1.45;
+    .toggle-btn {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .en-sentence {
+      font-size: 1.4rem;
       font-weight: 700;
-      letter-spacing: 0.2px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      word-wrap: break-word;
     }
-
-    .meaning {
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.4;
-      border-left: 3px solid var(--primary);
-      padding-left: 10px;
-    }
-
-    .audio-bar {
-      display: flex;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      color: #fff;
-      background: #334155;
-    }
-
-    .btn:active { transform: scale(0.97); }
-    .btn-primary { background: var(--primary); flex: 1; }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-
-    .result-box {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      min-height: 92px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .result-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .score {
-      font-weight: 800;
-      font-size: 15px;
-    }
-
-    .spoken-text {
-      font-size: 16px;
-      line-height: 1.5;
-    }
-
-    .word-ok { color: var(--green); font-weight: 600; }
-    .word-miss { color: var(--red); text-decoration: underline; font-weight: 600; }
-
-    .mic-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin: 4px 0;
-    }
-
-    .mic-btn {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-size: 30px;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
-      transition: transform 0.15s, background 0.2s;
-    }
-
-    .mic-btn.recording {
-      background: var(--red);
-      animation: pulse 1.2s infinite;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
-      70% { box-shadow: 0 0 0 18px rgba(239, 68, 68, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-    }
-
-    .status {
-      font-size: 13px;
-      color: var(--muted);
-      text-align: center;
-      min-height: 18px;
-    }
-
-    .nav-row {
-      display: flex;
-      gap: 10px;
-    }
-    .nav-row .btn { flex: 1; padding: 13px; }
-
-    .add-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .add-box.show { display: flex; }
-
-    input {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      color: #fff;
-      font-size: 16px; /* Tránh tự zoom trên điện thoại */
-    }
-
-    .warn {
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid var(--yellow);
+    .word-ok { color: var(--green); }
+    .word-miss { color: var(--red); text-decoration: underline; }
+    .phonetic-box {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 3px solid var(--accent);
       color: #fde68a;
       padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 13px;
+      border-radius: 8px;
+      font-size: 1.02rem;
       line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .phonetic-box.hidden { display: none; }
+    .vi-meaning {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    button.btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: var(--card-2);
+    }
+    button.btn-primary { background: var(--primary-dark); }
+    button.btn-mic {
+      width: 100%;
+      padding: 15px;
+      font-size: 1.05rem;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      margin-bottom: 12px;
+    }
+    button.btn-mic.recording {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.72; }
+      100% { opacity: 1; }
+    }
+    .result-box {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.92rem;
+      min-height: 54px;
+    }
+    .score-badge {
+      display: inline-block;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
       display: none;
+    }
+    .panel.open { display: block; }
+    .panel h3 { margin: 0 0 10px; font-size: 1rem; }
+    input, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+    .status-text {
+      font-size: 0.84rem;
+      color: var(--primary);
+      margin-top: 6px;
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 10px;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <h1>🎙️ SpeakDaily</h1>
-      <span class="badge" id="counter">1 / 1</span>
-    </header>
+  <header>
+    <h1>🗣️ SpeakDaily</h1>
+    <div style="display:flex; gap:6px;">
+      <button class="icon-btn" onclick="togglePanel('sheetPanel')">📊 Sheet</button>
+      <button class="icon-btn" onclick="togglePanel('addPanel')">➕ Tự thêm</button>
+    </div>
+  </header>
 
-    <div class="warn" id="warnBox"></div>
+  <!-- Bảng cài đặt Google Sheets -->
+  <div id="sheetPanel" class="panel">
+    <h3>Đồng bộ câu từ Google Sheets</h3>
+    <div class="hint">
+      Tạo bảng gồm 4 cột: <b>ChuDe | TiengAnh | PhienAmBoi | TiengViet</b>.<br/>
+      Bật chia sẻ <i>"Bất kỳ ai có đường liên kết - Người xem"</i> rồi dán link Google Sheet vào ô dưới đây:
+    </div>
+    <input id="sheetUrlInput" type="url" placeholder="https://docs.google.com/spreadsheets/d/..." />
+    <div class="controls">
+      <button class="btn btn-primary" onclick="saveAndSyncSheet()">🔄 Lưu & Tải ngay</button>
+      <button class="btn" onclick="clearSheetData()">🗑️ Xóa liên kết</button>
+    </div>
+    <div id="sheetStatus" class="status-text"></div>
+  </div>
 
-    <div class="tabs" id="tabs"></div>
+  <!-- Bảng tự thêm câu -->
+  <div id="addPanel" class="panel">
+    <h3>Thêm câu luyện nói mới</h3>
+    <input id="newEn" placeholder="Câu tiếng Anh (VD: Let me check the ERP log.)" />
+    <input id="newPhonetic" placeholder="Phiên âm bồi (VD: Lét mi chéc đơ i-a-pi lóc)" />
+    <input id="newVi" placeholder="Nghĩa tiếng Việt (VD: Để tôi kiểm tra nhật ký hệ thống ERP.)" />
+    <button class="btn btn-primary" style="width:100%" onclick="addCustomSentence()">💾 Lưu vào mục Tự thêm</button>
+  </div>
 
-    <div class="card">
-      <div class="card-top">
-        <span id="topicLabel">Chủ đề</span>
-        <button class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="toggleMeaning()">Ẩn/Hiện dịch</button>
-      </div>
+  <!-- Danh sách chủ đề -->
+  <div id="topicsBar" class="topics"></div>
 
-      <div class="sentence" id="targetSentence"></div>
-      <div class="meaning" id="targetMeaning"></div>
-
-      <div class="audio-bar">
-        <button class="btn btn-primary" onclick="speakTarget(1.0)">🔊 Nghe chuẩn</button>
-        <button class="btn" onclick="speakTarget(0.75)">🐢 Nghe chậm</button>
-      </div>
+  <!-- Thẻ luyện nói chính -->
+  <div class="card">
+    <div class="meta-row">
+      <span id="counterText">Câu 1 / 1</span>
+      <button id="togglePhoneticBtn" class="toggle-btn" onclick="togglePhonetic()">👁️ Ẩn phiên âm</button>
     </div>
 
-    <div class="result-box">
-      <div class="result-header">
-        <span>Kết quả phát âm:</span>
-        <span class="score" id="scoreText">--</span>
-      </div>
-      <div class="spoken-text" id="diffOutput" style="color: var(--muted);">
-        Bấm nút Micro bên dưới và đọc theo câu mẫu.
-      </div>
-      <div style="font-size:13px; color: var(--muted);" id="rawTranscript"></div>
+    <div id="enSentence" class="en-sentence"></div>
+    <div id="phoneticBox" class="phonetic-box"></div>
+    <div id="viMeaning" class="vi-meaning"></div>
+
+    <div class="controls">
+      <button class="btn" onclick="speakSentence(1.0)">🔊 Nghe 1.0x</button>
+      <button class="btn" onclick="speakSentence(0.75)">🐢 Nghe 0.75x</button>
     </div>
 
-    <div class="mic-section">
-      <button class="mic-btn" id="micBtn" onclick="toggleRecord()">🎤</button>
-      <div class="status" id="statusText">Chạm để bắt đầu nói</div>
+    <button id="micBtn" class="btn btn-mic" onclick="startRecognition()">🎤 Bấm để nói & Chấm điểm</button>
+
+    <div id="resultBox" class="result-box">
+      <span style="color: var(--muted);">Bấm nút micro và đọc to câu tiếng Anh ở trên.</span>
     </div>
 
     <div class="nav-row">
-      <button class="btn" onclick="prevCard()">⬅️ Câu trước</button>
-      <button class="btn" onclick="nextCard()">Câu tiếp ➡️</button>
-    </div>
-
-    <button class="btn btn-outline" onclick="toggleAddBox()">➕ Tự thêm câu luyện tập</button>
-
-    <div class="add-box" id="addBox">
-      <input type="text" id="newEn" placeholder="Nhập câu tiếng Anh..." />
-      <input type="text" id="newVi" placeholder="Nghĩa tiếng Việt (không bắt buộc)" />
-      <button class="btn btn-primary" onclick="addCustomSentence()">Lưu vào mục Tự thêm</button>
+      <button class="btn" style="flex:1" onclick="changeSentence(-1)">⬅️ Câu trước</button>
+      <button class="btn btn-primary" style="flex:1" onclick="changeSentence(1)">Câu tiếp ➡️</button>
     </div>
   </div>
 
   <script>
-    const defaultData = {
-      "Giao tiếp": [
-        { en: "How has your week been so far?", vi: "Tuần này của bạn đến giờ thế nào rồi?" },
-        { en: "Could you please say that again a bit slower?", vi: "Bạn có thể nói lại câu đó chậm hơn một chút được không?" },
-        { en: "I am trying to practice speaking English every day.", vi: "Tôi đang cố gắng luyện nói tiếng Anh mỗi ngày." },
-        { en: "Let me double check and get back to you shortly.", vi: "Để tôi kiểm tra lại kỹ rồi phản hồi bạn sớm nhé." },
-        { en: "That makes complete sense, thank you for explaining.", vi: "Điều đó hoàn toàn hợp lý, cảm ơn bạn đã giải thích." }
-      ],
-      "Công việc & IT": [
-        { en: "We have completed the configuration and are ready for testing.", vi: "Chúng tôi đã cấu hình xong và sẵn sàng để chạy thử." },
-        { en: "Please let me know if you run into any issues.", vi: "Vui lòng báo tôi biết nếu bạn gặp bất kỳ sự cố nào." },
-        { en: "Could you share a screenshot of the error message?", vi: "Bạn có thể gửi ảnh chụp màn hình thông báo lỗi không?" },
-        { en: "The system is currently running smoothly without any errors.", vi: "Hệ thống hiện đang chạy mượt mà không có lỗi nào." },
-        { en: "How long will the installation and upgrade process take?", vi: "Quá trình cài đặt và nâng cấp sẽ mất bao lâu?" }
-      ],
-      "Tự thêm": JSON.parse(localStorage.getItem("customSentences") || "[]")
-    };
+    // Bạn có thể dán sẵn link Google Sheets mặc định vào giữa cặp dấu nháy dưới đây nếu muốn
+    const DEFAULT_SHEET_URL = "";
 
-    if (defaultData["Tự thêm"].length === 0) {
-      defaultData["Tự thêm"].push({
-        en: "Practice makes progress, not perfection.",
-        vi: "Luyện tập tạo nên sự tiến bộ, không cần phải hoàn hảo ngay."
-      });
-    }
+    const BUILTIN_DATA = [
+      {
+        topic: "Giao tiếp",
+        en: "Could you please repeat that a bit slower?",
+        phonetic: "Cút diu pli-z ri-pít đát ơ bít slâu-ờ?",
+        vi: "Bạn có thể nhắc lại chậm hơn một chút được không?"
+      },
+      {
+        topic: "Giao tiếp",
+        en: "Let me double check and get back to you.",
+        phonetic: "Lét mi đắp-bồ chéc en gét bác tu diu.",
+        vi: "Để tôi kiểm tra kỹ lại rồi báo lại cho bạn nhé."
+      },
+      {
+        topic: "Giao tiếp",
+        en: "Sorry for the late reply, I was in a meeting.",
+        phonetic: "So-ri pho đơ lết ri-plai, ai uốt-z in ơ mít-ting.",
+        vi: "Xin lỗi vì trả lời muộn, tôi đang bận họp."
+      },
+      {
+        topic: "Công việc & IT",
+        en: "Could you send me a screenshot of the error message?",
+        phonetic: "Cút diu sen mi ơ sờ-crin-sót ọp đơ e-rờ mét-sịt?",
+        vi: "Bạn gửi giúp tôi ảnh chụp màn hình thông báo lỗi nhé?"
+      },
+      {
+        topic: "Công việc & IT",
+        en: "Please clear your browser cache and log in to WFX again.",
+        phonetic: "Pli-z cờ-lia do bờ-rao-dờ két-s en lóc in tu đáp-liu-ép-ích ơ-gên.",
+        vi: "Bạn vui lòng xóa cache trình duyệt rồi đăng nhập lại WFX nhé."
+      },
+      {
+        topic: "Công việc & IT",
+        en: "I have updated your user permissions in the ERP system.",
+        phonetic: "Ai hép ắp-đết-tịt do diu-dờ pơ-mít-sần-z in đơ i-a-pi sít-tầm.",
+        vi: "Tôi đã cập nhật phân quyền người dùng của bạn trên hệ thống ERP rồi."
+      }
+    ];
 
-    let currentTopic = "Giao tiếp";
+    let allSentences = [];
+    let currentTopic = "Tất cả";
     let currentIndex = 0;
-    let showMeaning = true;
-    let isRecording = false;
+    let showPhonetic = true;
     let recognition = null;
+    let isRecording = false;
 
-    // Kiểm tra hỗ trợ nhận diện giọng nói trên trình duyệt
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      showWarning("Trình duyệt này chưa hỗ trợ thu âm giọng nói. Hãy mở bằng Chrome trên Android (hoặc Safari trên iPhone) qua đường link HTTPS.");
-    } else if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-      showWarning("Bạn đang mở trực tiếp từ file cục bộ. Chrome trên điện thoại yêu cầu mở qua link HTTPS để cấp quyền Micro.");
-    } else {
-      recognition = new SpeechRecognition();
-      recognition.lang = "en-US";
-      recognition.continuous = false;
-      recognition.interimResults = true;
+    function loadAllData() {
+      const savedSheet = JSON.parse(localStorage.getItem("sd_sheet_data") || "[]");
+      const savedCustom = JSON.parse(localStorage.getItem("sd_custom_data") || "[]");
 
-      recognition.onstart = () => {
-        isRecording = true;
-        document.getElementById("micBtn").classList.add("recording");
-        document.getElementById("statusText").textContent = "Đang nghe... Hãy đọc câu tiếng Anh";
-      };
+      // Nếu đã đồng bộ từ Google Sheets thì ưu tiên hiển thị dữ liệu Sheet + Tự thêm
+      const baseData = savedSheet.length > 0 ? savedSheet : BUILTIN_DATA;
+      allSentences = [...baseData, ...savedCustom];
 
-      recognition.onresult = (event) => {
-        let transcript = "";
-        for (let i = 0; i < event.results.length; i++) {
-          transcript += event.results[i][0].transcript;
-        }
-        document.getElementById("rawTranscript").textContent = 'Bạn vừa nói: "' + transcript + '"';
-        if (event.results[event.results.length - 1].isFinal) {
-          evaluateSpeech(transcript);
-        }
-      };
+      const savedUrl = localStorage.getItem("sd_sheet_url") || DEFAULT_SHEET_URL;
+      document.getElementById("sheetUrlInput").value = savedUrl;
 
-      recognition.onerror = (event) => {
-        const errors = {
-          "not-allowed": "Bạn chưa cấp quyền Micro cho Chrome.",
-          "no-speech": "Không nghe thấy giọng nói, hãy thử lại.",
-          "network": "Lỗi mạng khi nhận diện giọng nói."
-        };
-        document.getElementById("statusText").textContent = errors[event.error] || ("Lỗi: " + event.error);
-      };
-
-      recognition.onend = () => {
-        isRecording = false;
-        document.getElementById("micBtn").classList.remove("recording");
-        if (document.getElementById("statusText").textContent.startsWith("Đang nghe")) {
-          document.getElementById("statusText").textContent = "Chạm để nói lại";
-        }
-      };
+      renderTopics();
+      renderCurrent();
     }
 
-    function showWarning(msg) {
-      const box = document.getElementById("warnBox");
-      box.textContent = "⚠️ " + msg;
-      box.style.display = "block";
+    function getFilteredList() {
+      if (currentTopic === "Tất cả") return allSentences;
+      return allSentences.filter(item => item.topic === currentTopic);
     }
 
-    function renderTabs() {
-      const tabsEl = document.getElementById("tabs");
-      tabsEl.innerHTML = "";
-      Object.keys(defaultData).forEach(topic => {
+    function renderTopics() {
+      const topics = ["Tất cả", ...new Set(allSentences.map(i => i.topic || "Khác"))];
+      if (!topics.includes(currentTopic)) currentTopic = "Tất cả";
+
+      const bar = document.getElementById("topicsBar");
+      bar.innerHTML = "";
+      topics.forEach(t => {
         const btn = document.createElement("button");
-        btn.className = "tab" + (topic === currentTopic ? " active" : "");
-        btn.textContent = topic;
+        btn.className = "topic-chip" + (t === currentTopic ? " active" : "");
+        btn.textContent = t;
         btn.onclick = () => {
-          currentTopic = topic;
+          currentTopic = t;
           currentIndex = 0;
-          renderTabs();
-          renderCard();
+          renderTopics();
+          renderCurrent();
         };
-        tabsEl.appendChild(btn);
+        bar.appendChild(btn);
       });
     }
 
-    function renderCard() {
-      const list = defaultData[currentTopic];
+    function renderCurrent(highlightHtml = null) {
+      const list = getFilteredList();
+      if (list.length === 0) {
+        document.getElementById("enSentence").textContent = "Chưa có câu nào trong chủ đề này.";
+        document.getElementById("phoneticBox").textContent = "";
+        document.getElementById("viMeaning").textContent = "";
+        document.getElementById("counterText").textContent = "0 / 0";
+        return;
+      }
+      if (currentIndex >= list.length) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = list.length - 1;
+
       const item = list[currentIndex];
-      document.getElementById("counter").textContent = `${currentIndex + 1} / ${list.length}`;
-      document.getElementById("topicLabel").textContent = currentTopic;
-      document.getElementById("targetSentence").textContent = item.en;
-      document.getElementById("targetMeaning").textContent = item.vi || "";
-      document.getElementById("targetMeaning").style.display = (showMeaning && item.vi) ? "block" : "none";
+      document.getElementById("counterText").textContent =
+        `Câu ${currentIndex + 1} / ${list.length} • ${item.topic}`;
 
-      // Reset kết quả cũ
-      document.getElementById("scoreText").textContent = "--";
-      document.getElementById("scoreText").style.color = "var(--muted)";
-      document.getElementById("diffOutput").innerHTML = '<span style="color:var(--muted)">Bấm nút Micro bên dưới và đọc theo câu mẫu.</span>';
-      document.getElementById("rawTranscript").textContent = "";
+      const enEl = document.getElementById("enSentence");
+      if (highlightHtml) {
+        enEl.innerHTML = highlightHtml;
+      } else {
+        enEl.textContent = item.en;
+      }
+
+      const phEl = document.getElementById("phoneticBox");
+      if (item.phonetic && item.phonetic.trim() !== "") {
+        phEl.textContent = "🗣️ " + item.phonetic;
+        phEl.classList.toggle("hidden", !showPhonetic);
+      } else {
+        phEl.textContent = "Chưa có phiên âm bồi cho câu này.";
+        phEl.classList.toggle("hidden", !showPhonetic);
+      }
+
+      document.getElementById("viMeaning").textContent = item.vi || "";
     }
 
-    function toggleMeaning() {
-      showMeaning = !showMeaning;
-      renderCard();
+    function changeSentence(step) {
+      currentIndex += step;
+      document.getElementById("resultBox").innerHTML =
+        '<span style="color: var(--muted);">Bấm nút micro và đọc to câu tiếng Anh ở trên.</span>';
+      renderCurrent();
     }
 
-    function speakTarget(rate) {
-      if (!("speechSynthesis" in window)) return;
+    function togglePhonetic() {
+      showPhonetic = !showPhonetic;
+      document.getElementById("togglePhoneticBtn").textContent =
+        showPhonetic ? "👁️ Ẩn phiên âm" : "👁️ Hiện phiên âm";
+      renderCurrent();
+    }
+
+    function togglePanel(id) {
+      ["sheetPanel", "addPanel"].forEach(pid => {
+        const el = document.getElementById(pid);
+        if (pid === id) el.classList.toggle("open");
+        else el.classList.remove("open");
+      });
+    }
+
+    function speakSentence(rate) {
+      const list = getFilteredList();
+      if (!list.length) return;
+      const text = list[currentIndex].en;
+
+      if (!("speechSynthesis" in window)) {
+        alert("Trình duyệt không hỗ trợ đọc giọng nói.");
+        return;
+      }
       window.speechSynthesis.cancel();
-      const item = defaultData[currentTopic][currentIndex];
-      const utter = new SpeechSynthesisUtterance(item.en);
+      const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "en-US";
       utter.rate = rate;
 
@@ -449,97 +442,231 @@
       window.speechSynthesis.speak(utter);
     }
 
-    function toggleRecord() {
-      if (!recognition) {
-        alert("Trình duyệt không hỗ trợ hoặc chưa chạy qua HTTPS.");
-        return;
-      }
-      if (isRecording) {
-        recognition.stop();
-      } else {
-        window.speechSynthesis.cancel();
-        try {
-          recognition.start();
-        } catch (e) {
-          recognition.stop();
-        }
-      }
-    }
-
-    function cleanWord(w) {
+    function normalizeWord(w) {
       return w.toLowerCase().replace(/[^a-z0-9']/g, "");
     }
 
-    function evaluateSpeech(spoken) {
-      const target = defaultData[currentTopic][currentIndex].en;
-      const targetWords = target.trim().split(/\s+/);
-      const spokenWords = spoken.trim().split(/\s+/).map(cleanWord).filter(Boolean);
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
 
-      // Tạo bản sao để đếm từng từ khớp, tránh 1 từ khớp nhiều lần
-      const pool = [...spokenWords];
+    function startRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        alert("Trình duyệt chưa hỗ trợ nhận diện giọng nói. Hãy mở bằng Chrome trên Android.");
+        return;
+      }
+      const list = getFilteredList();
+      if (!list.length) return;
+
+      if (isRecording && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRec();
+      recognition.lang = "en-US";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      const micBtn = document.getElementById("micBtn");
+      const resultBox = document.getElementById("resultBox");
+
+      recognition.onstart = () => {
+        isRecording = true;
+        micBtn.classList.add("recording");
+        micBtn.textContent = "⏹️ Đang nghe... (Bấm để dừng)";
+        resultBox.innerHTML = "🎙️ Đang lắng nghe giọng nói của bạn...";
+      };
+
+      recognition.onresult = (event) => {
+        const spoken = event.results[0][0].transcript;
+        evaluatePronunciation(list[currentIndex].en, spoken);
+      };
+
+      recognition.onerror = (event) => {
+        resultBox.innerHTML = `<span style="color:var(--red);">Lỗi micro: ${event.error}. Hãy kiểm tra quyền micro trên Chrome.</span>`;
+      };
+
+      recognition.onend = () => {
+        isRecording = false;
+        micBtn.classList.remove("recording");
+        micBtn.textContent = "🎤 Bấm để nói & Chấm điểm";
+      };
+
+      recognition.start();
+    }
+
+    function evaluatePronunciation(target, spoken) {
+      const targetWords = target.split(/\s+/);
+      const spokenSet = new Set(spoken.split(/\s+/).map(normalizeWord).filter(Boolean));
+
       let matched = 0;
-
-      const html = targetWords.map(origWord => {
-        const clean = cleanWord(origWord);
-        const idx = pool.indexOf(clean);
-        if (idx !== -1) {
-          pool.splice(idx, 1);
-          matched++;
-          return `<span class="word-ok">${origWord}</span>`;
+      const htmlWords = targetWords.map(rawWord => {
+        const clean = normalizeWord(rawWord);
+        if (!clean || spokenSet.has(clean)) {
+          if (clean) matched++;
+          return `<span class="word-ok">${escapeHtml(rawWord)}</span>`;
         }
-        return `<span class="word-miss">${origWord}</span>`;
-      }).join(" ");
+        return `<span class="word-miss">${escapeHtml(rawWord)}</span>`;
+      });
 
-      const percent = Math.round((matched / targetWords.length) * 100);
-      const scoreEl = document.getElementById("scoreText");
-      scoreEl.textContent = percent + "%";
-      scoreEl.style.color = percent >= 80 ? "var(--green)" : (percent >= 50 ? "var(--yellow)" : "var(--red)");
+      const validCount = targetWords.filter(w => normalizeWord(w)).length || 1;
+      const score = Math.round((matched / validCount) * 100);
+      const badgeColor = score >= 80 ? "#16a34a" : score >= 50 ? "#d97706" : "#dc2626";
 
-      document.getElementById("diffOutput").innerHTML = html;
-      document.getElementById("statusText").textContent =
-        percent >= 85 ? "Rất tốt! Chuyển câu tiếp theo thôi." :
-        percent >= 60 ? "Khá ổn, chú ý các từ gạch chân đỏ nhé." :
-        "Nghe chậm lại rồi đọc lại một lần nữa nhé.";
-    }
-
-    function nextCard() {
-      const list = defaultData[currentTopic];
-      currentIndex = (currentIndex + 1) % list.length;
-      renderCard();
-    }
-
-    function prevCard() {
-      const list = defaultData[currentTopic];
-      currentIndex = (currentIndex - 1 + list.length) % list.length;
-      renderCard();
-    }
-
-    function toggleAddBox() {
-      document.getElementById("addBox").classList.toggle("show");
+      renderCurrent(htmlWords.join(" "));
+      document.getElementById("resultBox").innerHTML = `
+        <div style="margin-bottom:6px;">
+          <span class="score-badge" style="background:${badgeColor};">${score}% chính xác</span>
+          <span>(${matched}/${validCount} từ)</span>
+        </div>
+        <div style="color:var(--muted);">Bạn đã đọc: <b style="color:#fff;">"${escapeHtml(spoken)}"</b></div>
+      `;
     }
 
     function addCustomSentence() {
       const en = document.getElementById("newEn").value.trim();
+      const phonetic = document.getElementById("newPhonetic").value.trim();
       const vi = document.getElementById("newVi").value.trim();
-      if (!en) return;
-
-      defaultData["Tự thêm"].push({ en, vi });
-      localStorage.setItem("customSentences", JSON.stringify(defaultData["Tự thêm"]));
+      if (!en) {
+        alert("Vui lòng nhập câu tiếng Anh!");
+        return;
+      }
+      const savedCustom = JSON.parse(localStorage.getItem("sd_custom_data") || "[]");
+      savedCustom.push({ topic: "Tự thêm", en, phonetic, vi });
+      localStorage.setItem("sd_custom_data", JSON.stringify(savedCustom));
 
       document.getElementById("newEn").value = "";
+      document.getElementById("newPhonetic").value = "";
       document.getElementById("newVi").value = "";
-      document.getElementById("addBox").classList.remove("show");
 
       currentTopic = "Tự thêm";
-      currentIndex = defaultData["Tự thêm"].length - 1;
-      renderTabs();
-      renderCard();
+      loadAllData();
+      currentIndex = getFilteredList().length - 1;
+      renderCurrent();
+      togglePanel("addPanel");
     }
 
-    // Load sẵn giọng đọc trên Android Chrome
-    window.speechSynthesis?.getVoices();
-    renderTabs();
-    renderCard();
+    // Chuyển link Google Sheets thông thường sang link CSV đọc được trực tiếp
+    function toCsvUrl(url) {
+      const trimmed = url.trim();
+      if (trimmed.includes("output=csv") || trimmed.includes("tqx=out:csv")) {
+        return trimmed;
+      }
+      const idMatch = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      if (!idMatch) return trimmed;
+      const sheetId = idMatch[1];
+      const gidMatch = trimmed.match(/gid=(\d+)/);
+      const gidParam = gidMatch ? `&gid=${gidMatch[1]}` : "";
+      return `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv${gidParam}`;
+    }
+
+    // Bộ đọc CSV chuẩn (xử lý được cả dấu phẩy trong ngoặc kép)
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(cell.trim());
+            cell = "";
+          } else if (ch === "\n" || (ch === "\r" && next === "\n")) {
+            if (ch === "\r") i++;
+            row.push(cell.trim());
+            if (row.some(c => c !== "")) rows.push(row);
+            row = [];
+            cell = "";
+          } else if (ch !== "\r") {
+            cell += ch;
+          }
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(c => c !== "")) rows.push(row);
+      }
+      return rows;
+    }
+
+    async function saveAndSyncSheet(silent = false) {
+      const rawUrl = document.getElementById("sheetUrlInput").value.trim() || DEFAULT_SHEET_URL;
+      const statusEl = document.getElementById("sheetStatus");
+      if (!rawUrl) {
+        if (!silent) statusEl.textContent = "⚠️ Vui lòng dán link Google Sheets trước.";
+        return;
+      }
+
+      const csvUrl = toCsvUrl(rawUrl);
+      if (!silent) statusEl.textContent = "⏳ Đang tải dữ liệu từ Google Sheets...";
+
+      try {
+        const res = await fetch(csvUrl);
+        if (!res.ok) throw new Error("Không truy cập được bảng tính");
+        const text = await res.text();
+        const rows = parseCSV(text);
+
+        if (rows.length === 0) throw new Error("Bảng tính trống");
+
+        // Tự bỏ qua dòng tiêu đề đầu tiên nếu là chữ mô tả cột
+        const firstRowJoined = rows[0].join(" ").toLowerCase();
+        const startIdx = (firstRowJoined.includes("tienganh") || firstRowJoined.includes("english") || firstRowJoined.includes("chude") || firstRowJoined.includes("chủ đề")) ? 1 : 0;
+
+        const parsed = [];
+        for (let i = startIdx; i < rows.length; i++) {
+          const [topic, en, phonetic, vi] = rows[i];
+          if (en && en.trim() !== "") {
+            parsed.push({
+              topic: topic || "Google Sheet",
+              en: en.trim(),
+              phonetic: (phonetic || "").trim(),
+              vi: (vi || "").trim()
+            });
+          }
+        }
+
+        if (parsed.length === 0) throw new Error("Không tìm thấy câu tiếng Anh ở cột B");
+
+        localStorage.setItem("sd_sheet_url", rawUrl);
+        localStorage.setItem("sd_sheet_data", JSON.stringify(parsed));
+        loadAllData();
+        statusEl.textContent = `✅ Đã đồng bộ thành công ${parsed.length} câu từ Google Sheets!`;
+      } catch (err) {
+        statusEl.textContent = `❌ Lỗi: ${err.message}. Hãy kiểm tra lại quyền chia sẻ "Bất kỳ ai có đường liên kết".`;
+      }
+    }
+
+    function clearSheetData() {
+      localStorage.removeItem("sd_sheet_url");
+      localStorage.removeItem("sd_sheet_data");
+      document.getElementById("sheetUrlInput").value = "";
+      document.getElementById("sheetStatus").textContent = "Đã quay về bộ câu mặc định.";
+      loadAllData();
+    }
+
+    // Khởi chạy và tự đồng bộ ngầm nếu đã lưu link Sheet
+    loadAllData();
+    if (localStorage.getItem("sd_sheet_url") || DEFAULT_SHEET_URL) {
+      saveAndSyncSheet(true);
+    }
   </script>
 </body>
 </html>
